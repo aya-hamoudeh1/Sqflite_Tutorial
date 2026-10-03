@@ -3,9 +3,8 @@ import 'package:path/path.dart';
 
 import '../model/book_model.dart';
 
-// CRUD : Create , Read , Update , Delete
 class DatabaseHelper {
-
+  /// Singleton
   static final DatabaseHelper _instance = DatabaseHelper._internal();
 
   static Database? _database;
@@ -14,19 +13,17 @@ class DatabaseHelper {
 
   DatabaseHelper._internal();
 
+  /// Getter
   Future<Database> get database async {
     if (_database != null) return _database!;
+
     _database = await _initDatabase();
     return _database!;
   }
 
   Future<Database> _initDatabase() async {
     String path = join(await getDatabasesPath(), 'library.db');
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: _onCreate,
-    );
+    return await openDatabase(path, version: 1, onCreate: _onCreate);
   }
 
   Future<void> _onCreate(Database db, int version) async {
@@ -39,11 +36,15 @@ class DatabaseHelper {
     ''');
   }
 
+  /// CRUD
   // CREATE
   Future<int> insertBook(Book book) async {
     final db = await database;
-    return await db.insert('books', book.toMap(),
-        conflictAlgorithm: ConflictAlgorithm.replace);
+    return await db.insert(
+      'books',
+      book.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
   // READ
@@ -68,10 +69,6 @@ class DatabaseHelper {
   // DELETE
   Future<int> deleteBook(int id) async {
     final db = await database;
-    return await db.delete(
-      'books',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return await db.delete('books', where: 'id = ?', whereArgs: [id]);
   }
 }

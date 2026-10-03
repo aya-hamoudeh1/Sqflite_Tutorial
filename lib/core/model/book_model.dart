@@ -5,12 +5,9 @@ class Book {
 
   Book({this.id, required this.title, required this.author});
 
-
-  // Book (
-  // id : 1,
-  // title : "ghjk",
-  // author : "ytghjk",
-  // )
+  /// json
+  /// 'id' : ghjk
+  /// 'name' : 'ytghj'
 
   Map<String, dynamic> toMap() {
     return {

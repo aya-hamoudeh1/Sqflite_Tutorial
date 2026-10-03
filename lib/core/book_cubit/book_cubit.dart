@@ -5,6 +5,7 @@ import 'book_state.dart';
 
 
 class BookCubit extends Cubit<BookState> {
+
   final DatabaseHelper _dbHelper = DatabaseHelper();
 
   BookCubit() : super(BookInitial()) {
